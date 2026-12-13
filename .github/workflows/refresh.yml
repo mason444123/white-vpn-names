@@ -1,0 +1,29 @@
+name: Refresh subscription
+on:
+  schedule:
+    - cron: '15 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: refresh-subscription
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test and refresh names
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 rename.py
+      - name: Publish if changed
+        run: |
+          if ! git diff --quiet -- WHITE-CIDR-RU-renamed.txt; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add WHITE-CIDR-RU-renamed.txt
+            git commit -m 'Refresh upstream subscription'
+            git push
+          fi
