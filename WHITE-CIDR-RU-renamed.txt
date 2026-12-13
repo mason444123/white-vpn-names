@@ -1,5 +1,5 @@
-# profile-title: 🌐 Белые списки
-# profile-update-interval: 1
+#profile-title: base64:8J+MkCDQkdC10LvRi9C1INGB0L/QuNGB0LrQuA==
+#profile-update-interval: 1
 # Date/Time: 2026-12-13 / 23:35 (Moscow)
 # Количество: 108
 # For more info and VPN-configs - visit: www.github.com/igareck/vpn-configs-for-russia

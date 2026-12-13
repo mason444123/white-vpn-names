@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Give public proxy endpoints clear labels without altering their connections."""
+import base64
 import collections
 import re
 from urllib.parse import quote, unquote
@@ -17,10 +18,10 @@ def validate_source(source):
 def transform(source):
     validate_source(source)
     counter = collections.Counter()
-    result = []
+    title = base64.b64encode('🌐 Белые списки'.encode('utf-8')).decode('ascii')
+    result = ['#profile-title: base64:' + title, '#profile-update-interval: 1']
     for raw in source.splitlines():
-        if raw.startswith('# profile-title:'):
-            result.append('# profile-title: 🌐 Белые списки')
+        if re.match(r'^#\s*(profile-title|profile-update-interval)\s*:', raw, re.I):
             continue
         if not raw.startswith(SCHEMES):
             if re.match(r'^[A-Za-z][A-Za-z0-9+.-]*://', raw):
